@@ -28,6 +28,11 @@ test("page exposes the expected local photo merge controls", async () => {
   assert.match(html, /id="maxSizeInput"/);
   assert.match(html, /id="backgroundColorInput"[^>]+value="#ffffff"/i);
   assert.match(html, /id="previewCanvas"/);
+  assert.match(
+    html,
+    /<footer class="site-footer">\s*<a href="https:\/\/github\.com\/crazygit\/local-photo-merge" target="_blank" rel="noopener noreferrer">GitHub 源码地址<\/a>\s*<\/footer>/
+  );
+  assert.doesNotMatch(html, /项目开源：/);
   assert.doesNotMatch(html, /id="downloadButton"/);
   assert.doesNotMatch(html, />下载 JPG</);
 });
@@ -35,7 +40,9 @@ test("page exposes the expected local photo merge controls", async () => {
 test("page embeds SortableJS and keeps image processing local", async () => {
   const html = await readPage();
 
-  assert.doesNotMatch(html, /https?:\/\//);
+  assert.doesNotMatch(html, /<script[^>]+src=/i);
+  assert.doesNotMatch(html, /<link[^>]+href=["']https?:\/\//i);
+  assert.match(html, /https:\/\/github\.com\/crazygit\/local-photo-merge/);
   assert.doesNotMatch(html, /cdn\.jsdelivr\.net/);
   assert.match(html, /Sortable\.min\.js v1\.15\.7/);
   assert.match(html, /Sortable\.create/);
@@ -89,11 +96,21 @@ test("page refreshes preview after image and control changes", async () => {
 test("page keeps the preview visible while the photo controls scroll", async () => {
   const html = await readPage();
 
+  assert.match(html, /\.app\s*{[\s\S]*display:\s*flex/);
+  assert.match(html, /\.app\s*{[\s\S]*min-height:\s*100vh/);
+  assert.match(html, /\.app\s*{[\s\S]*width:\s*100%/);
+  assert.match(html, /\.workspace\s*{[\s\S]*flex:\s*1/);
+  assert.match(html, /\.site-footer\s*{[\s\S]*margin-top:\s*auto/);
+  assert.match(html, /@media \(max-width: 880px\)[\s\S]*\.workspace\s*{[\s\S]*flex:\s*none/);
+  assert.match(html, /@media \(max-width: 880px\)[\s\S]*\.site-footer\s*{[\s\S]*margin-top:\s*18px/);
   assert.match(html, /class="panel preview-panel"/);
   assert.match(html, /\.preview-panel\s*{[\s\S]*position:\s*sticky/);
   assert.match(html, /\.preview-panel\s*{[\s\S]*top:\s*24px/);
   assert.match(html, /\.preview-wrap\s*{[\s\S]*display:\s*grid/);
   assert.match(html, /@media \(max-width: 880px\)[\s\S]*\.preview-panel\s*{[\s\S]*position:\s*static/);
+  assert.match(html, /@media \(max-width: 880px\)[\s\S]*\.preview-wrap\s*{[\s\S]*min-height:\s*220px/);
+  assert.match(html, /@media \(max-width: 880px\)[\s\S]*#previewCanvas\s*{[\s\S]*max-height:\s*42vh/);
+  assert.match(html, /@media \(max-width: 520px\)[\s\S]*\.preview-wrap\s*{[\s\S]*min-height:\s*180px/);
 });
 
 test("page uses a modern theme and prominent privacy message", async () => {
