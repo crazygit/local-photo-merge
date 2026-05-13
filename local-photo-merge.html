@@ -320,21 +320,17 @@ LyohIFNvcnRhYmxlIDEuMTUuNyAtIE1JVCB8IGdpdDovL2dpdGh1Yi5jb20vU29ydGFibGVKUy9Tb3J0
       position: absolute;
       inset: 0;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 4px;
       background: rgba(0, 0, 0, 0.45);
       border-radius: 6px;
       opacity: 0;
-      pointer-events: none;
       transition: opacity 0.15s ease;
     }
 
-    .thumb-wrap:hover .thumb-overlay,
-    .thumb-wrap:focus-within .thumb-overlay {
+    .thumb-wrap:hover .thumb-overlay {
       opacity: 1;
-      pointer-events: auto;
     }
 
     .overlay-btn {
