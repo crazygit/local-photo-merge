@@ -117,19 +117,28 @@ test("README describes offline usage without CDN dependency", async () => {
   const readme = await readReadme();
 
   assert.match(readme, /真正离线可用/);
+  assert.match(readme, /!\[local-photo-merge 使用效果图\]\(\.\/demo\.png\)/);
   assert.match(readme, /不需要联网/);
   assert.match(readme, /local-photo-merge\.html/);
+  assert.match(readme, /直接使用：打开下面的地址/);
   assert.match(
     readme,
-    /https:\/\/raw\.githubusercontent\.com\/crazygit\/local-photo-merge\/main\/local-photo-merge\.html/
+    /\[https:\/\/share\.wiseturtles\.com\/local-photo-merge\.html\]\(https:\/\/share\.wiseturtles\.com\/local-photo-merge\.html\)/
+  );
+  assert.match(readme, /下面两个地址下载 `local-photo-merge\.html` 到电脑/);
+  assert.match(readme, /GitHub 原始文件下载到本地/);
+  assert.match(readme, /代理 CDN 下载到本地/);
+  assert.match(
+    readme,
+    /\[https:\/\/raw\.githubusercontent\.com\/crazygit\/local-photo-merge\/main\/local-photo-merge\.html\]\(https:\/\/raw\.githubusercontent\.com\/crazygit\/local-photo-merge\/main\/local-photo-merge\.html\)/
   );
   assert.match(
     readme,
-    /https:\/\/share\.wiseturtles\.com\/local-photo-merge\.html/
+    /\[https:\/\/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/crazygit\/local-photo-merge\/main\/local-photo-merge\.html\]\(https:\/\/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/crazygit\/local-photo-merge\/main\/local-photo-merge\.html\)/
   );
-  assert.match(
-    readme,
-    /https:\/\/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/crazygit\/local-photo-merge\/main\/local-photo-merge\.html/
+  assert.ok(
+    readme.indexOf("https://share.wiseturtles.com/local-photo-merge.html") <
+      readme.indexOf("https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html")
   );
   assert.match(readme, /node --test local-photo-merge\.test\.mjs/);
   assert.doesNotMatch(readme, /依赖\s*CDN|从\s*CDN\s*加载/);

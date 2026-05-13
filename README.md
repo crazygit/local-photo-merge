@@ -2,7 +2,11 @@
 
 一个以隐私保护为核心的本地照片旋转、排序、合并工具。
 
-## 核心卖点：照片不上传，真正离线可用
+## 效果图
+
+![local-photo-merge 使用效果图](./demo.png)
+
+## 照片不上传，真正离线可用
 
 `local-photo-merge` 专门用于处理身份证明、证件照、户口本、出生证明等敏感个人照片。所有图片读取、旋转、预览、合并、压缩和导出都在你的浏览器本机完成。
 
@@ -29,37 +33,23 @@
 
 ## 使用方式
 
-直接用浏览器打开：
+直接使用：打开下面的地址，就可以直接处理照片：
 
-```text
-local-photo-merge.html
-```
+[https://share.wiseturtles.com/local-photo-merge.html](https://share.wiseturtles.com/local-photo-merge.html)
 
-## 下载页面文件
+如果希望完全离线使用，也可以通过下面两个地址下载 `local-photo-merge.html` 到电脑，之后用浏览器打开这个文件。文件下载到电脑后，处理照片时不需要联网，照片也不会上传到任何地方。
 
-这个工具最终只需要下载一个页面文件：`local-photo-merge.html`。下载后双击打开，或用浏览器打开这个文件即可使用。
+### GitHub 原始文件下载到本地：
 
-GitHub 原始文件下载：
+[https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html](https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html)
 
-```text
-https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html
-```
+### CDN下载地址
 
-R2 备用下载地址：
+如果在大陆网络环境下访问 GitHub 原始文件较慢，可以尝试下面的 GitHub 代理 CDN 下载到本地：
 
-```text
-https://share.wiseturtles.com/local-photo-merge.html
-```
+[https://gh-proxy.com/https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html](https://gh-proxy.com/https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html)
 
-如果在大陆网络环境下访问 GitHub 原始文件较慢，可以尝试下面的 GitHub 代理 CDN 下载地址：
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/crazygit/local-photo-merge/main/local-photo-merge.html
-```
-
-代理地址只用于下载页面文件。文件下载到电脑后，处理照片时不需要联网，照片也不会上传到任何地方。
-
-使用步骤：
+## 使用步骤：
 
 1. 点击“选择照片”，选择一张或多张图片。
 2. 按需旋转单张照片。
