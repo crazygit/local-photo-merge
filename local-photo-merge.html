@@ -299,14 +299,60 @@ LyohIFNvcnRhYmxlIDEuMTUuNyAtIE1JVCB8IGdpdDovL2dpdGh1Yi5jb20vU29ydGFibGVKUy9Tb3J0
     }
 
     .photo-item {
-      display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
+      display: flex;
       gap: 12px;
-      padding: 10px;
+      align-items: center;
+      padding: 8px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #fbfdff;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .thumb-wrap:hover .thumb-overlay {
+      opacity: 1;
+    }
+
+    .overlay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 0;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .overlay-btn.danger {
+      color: var(--danger);
+    }
+
+    .overlay-btn:hover {
+      background: #ffffff;
     }
 
     .photo-item.sortable-ghost {
@@ -314,8 +360,8 @@ LyohIFNvcnRhYmxlIDEuMTUuNyAtIE1JVCB8IGdpdDovL2dpdGh1Yi5jb20vU29ydGFibGVKUy9Tb3J0
     }
 
     .thumb {
-      width: 78px;
-      height: 78px;
+      width: 72px;
+      height: 72px;
       border-radius: 6px;
       background: #e2e8f0;
       object-fit: contain;
@@ -339,13 +385,22 @@ LyohIFNvcnRhYmxlIDEuMTUuNyAtIE1JVCB8IGdpdDovL2dpdGh1Yi5jb20vU29ydGFibGVKUy9Tb3J0
       font-size: 12px;
     }
 
-    .photo-tools {
-      display: flex;
-      gap: 7px;
-      margin-top: 9px;
-      flex-wrap: wrap;
+    .config-collapse {
+      margin-top: 14px;
     }
 
+    .config-summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 14px;
+      color: #344054;
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    .config-summary::marker {
+      color: var(--accent);
+    }
     .handle {
       cursor: grab;
     }
@@ -513,30 +568,33 @@ LyohIFNvcnRhYmxlIDEuMTUuNyAtIE1JVCB8IGdpdDovL2dpdGh1Yi5jb20vU29ydGFibGVKUy9Tb3J0
           </label>
           <input class="file-input" id="fileInput" type="file" accept="image/*" multiple>
 
-          <div class="control-grid">
-            <div class="field">
-              <label for="layoutSelect">合并布局</label>
-              <select id="layoutSelect">
-                <option value="auto">自动网格</option>
-                <option value="horizontal">横排</option>
-                <option value="vertical">竖排</option>
-                <option value="cols-2">2 列</option>
-                <option value="cols-3">3 列</option>
-              </select>
+          <details class="config-collapse" open>
+            <summary class="config-summary">合并布局配置</summary>
+            <div class="control-grid">
+              <div class="field">
+                <label for="layoutSelect">合并布局</label>
+                <select id="layoutSelect">
+                  <option value="auto">自动网格</option>
+                  <option value="horizontal">横排</option>
+                  <option value="vertical">竖排</option>
+                  <option value="cols-2">2 列</option>
+                  <option value="cols-3">3 列</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="spacingInput">图片间距 px</label>
+                <input id="spacingInput" type="number" min="0" max="300" step="5" value="40">
+              </div>
+              <div class="field">
+                <label for="maxSizeInput">生成文件最大MB</label>
+                <input id="maxSizeInput" type="number" min="0.1" max="50" step="0.1" value="5">
+              </div>
+              <div class="field">
+                <label for="backgroundColorInput">背景色</label>
+                <input id="backgroundColorInput" type="color" value="#ffffff">
+              </div>
             </div>
-            <div class="field">
-              <label for="spacingInput">图片间距 px</label>
-              <input id="spacingInput" type="number" min="0" max="300" step="5" value="40">
-            </div>
-            <div class="field">
-              <label for="maxSizeInput">生成文件最大MB</label>
-              <input id="maxSizeInput" type="number" min="0.1" max="50" step="0.1" value="5">
-            </div>
-            <div class="field">
-              <label for="backgroundColorInput">背景色</label>
-              <input id="backgroundColorInput" type="color" value="#ffffff">
-            </div>
-          </div>
+          </details>
 
           <div class="actions">
             <button class="primary-button" id="mergeButton" type="button">生成合并图</button>
@@ -946,16 +1004,18 @@ LyohIFNvcnRhYmxlIDEuMTUuNyAtIE1JVCB8IGdpdDovL2dpdGh1Yi5jb20vU29ydGFibGVKUy9Tb3J0
         const safeName = escapeHtml(item.file.name);
         return `
           <article class="photo-item" data-id="${item.id}">
-            <img class="thumb" src="${item.url}" alt="${safeName}" style="transform: rotate(${rotation}deg);">
+            <div class="thumb-wrap">
+              <img class="thumb" src="${item.url}" alt="${safeName}" style="transform: rotate(${rotation}deg);">
+              <div class="thumb-overlay">
+                <button class="overlay-btn handle" type="button" title="拖拽排序" aria-label="拖拽排序">↕</button>
+                <button class="overlay-btn" type="button" data-action="rotate-left" data-id="${item.id}" title="逆时针旋转" aria-label="逆时针旋转">↺</button>
+                <button class="overlay-btn" type="button" data-action="rotate-right" data-id="${item.id}" title="顺时针旋转" aria-label="顺时针旋转">↻</button>
+                <button class="overlay-btn danger" type="button" data-action="remove" data-id="${item.id}" title="删除" aria-label="删除">×</button>
+              </div>
+            </div>
             <div class="photo-meta">
               <p class="photo-name">${index + 1}. ${safeName}</p>
               <p class="photo-detail">${item.width} x ${item.height} · ${formatBytes(item.file.size)} · 旋转 ${rotation}°</p>
-              <div class="photo-tools">
-                <button class="icon-button handle" type="button" title="拖拽排序" aria-label="拖拽排序">↕</button>
-                <button class="icon-button" type="button" data-action="rotate-left" data-id="${item.id}" title="逆时针旋转" aria-label="逆时针旋转">↺</button>
-                <button class="icon-button" type="button" data-action="rotate-right" data-id="${item.id}" title="顺时针旋转" aria-label="顺时针旋转">↻</button>
-                <button class="icon-button danger" type="button" data-action="remove" data-id="${item.id}" title="删除" aria-label="删除">×</button>
-              </div>
             </div>
           </article>
         `;
